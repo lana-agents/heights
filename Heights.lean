@@ -21,6 +21,7 @@ import Heights.LatticeQuotientManifold
 import Heights.LatticeQuotientCompact
 import Heights.WeierstrassCurveTopology
 import Heights.VariableChangeAnalytic
+import Heights.VariableChangePoint
 import Heights.WeierstrassFiniteAnalytic
 import Heights.WeierstrassFiniteManifold
 import Heights.WeierstrassInfinityAnalytic

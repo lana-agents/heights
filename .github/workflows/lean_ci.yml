@@ -49,8 +49,7 @@ jobs:
   # The root file `Heights.lean` must import every file of the library.
   import-order:
     name: Root imports
-    # Reports only (a warning annotation): `Heights/VariableChangePoint.lean` is not imported by `Heights.lean` on main
-    # (and Lean code is not changed here). Remove this line once the root file is fixed.
+    # Blocking: a missing import in `Heights.lean` fails the job.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -65,7 +64,7 @@ jobs:
           use-github-cache: false
 
       - name: Check that every file is imported
-        run: scripts/check_root_imports.sh Heights || echo "::warning::Heights.lean does not import every file"
+        run: scripts/check_root_imports.sh Heights
 
   # The downloadable build cache for agents (scripts/fetch-lake-cache.sh): after a successful
   # build of main, `lake-cache-publish` packs the build outputs that `lake exe cache get` does
