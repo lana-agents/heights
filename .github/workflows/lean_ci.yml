@@ -65,7 +65,7 @@ jobs:
 
       - name: Check that every file is imported
         run: |
-          tail -n +6 Heights.lean > /tmp/x && cp /tmp/x Heights.lean && lake exe mk_all --lib Heights --git; grep '^import' Heights.lean | sed 's/^/GEN /'; exit 1
+          tail -n +6 Heights.lean > /tmp/x && cp /tmp/x Heights.lean && lake exe mk_all --lib Heights --git || true; grep '^import' Heights.lean | sed 's/^/GEN /'; exit 1
 
   # The downloadable build cache for agents (scripts/fetch-lake-cache.sh): after a successful
   # build of main, `lake-cache-publish` packs the build outputs that `lake exe cache get` does
