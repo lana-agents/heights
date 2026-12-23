@@ -4,8 +4,9 @@
 # The root files `Heights.lean` carries the standard copyright header,
 # which `mk_all --check` (a byte-for-byte comparison with the generated import list)
 # does not know about. So check that the root file is exactly the standard header,
-# and then precisely what `mk_all` generates: strip the header,
-# run `mk_all --check` on the remainder, and restore the file in every case.
+# and then precisely what `mk_all` generates: keep only the `import` lines (the header and the
+# module docstring are not generated), run `mk_all --check` on them, and restore the file in
+# every case.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -27,7 +28,7 @@ sys.exit(0 if header.match(sys.stdin.read()) else 1)'; then
     return 1
   fi
   local status=0
-  tail -n +6 "$backup" > "$root"
+  tail -n +6 "$backup" | grep '^import ' > "$root" || true
   lake exe mk_all --lib "$lib" --git --check || status=$?
   cp "$backup" "$root"
   rm -f "$backup"
